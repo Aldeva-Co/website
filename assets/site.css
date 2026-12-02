@@ -578,3 +578,11 @@ footer .brand-mark{height:36px!important;margin:0!important}
 .cx-visual.js-anim:not(.connected) .cx-ring{animation:none;opacity:0}
 .cx-visual.js-anim .cx-svg,.cx-visual.js-anim .cx-status{transition:opacity .9s}
 .cx-visual.js-anim.fade .cx-svg,.cx-visual.js-anim.fade .cx-status{opacity:0}
+
+/* 12-02 Option B: "Safe by design" strip (4 tiles) */
+.tiles.four{grid-template-columns:repeat(4,1fr)}
+.tiles.four .tile{text-align:left}
+@media (max-width:980px){.tiles.four{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tiles.four{grid-template-columns:1fr}}
+/* 12-02: buttons inside dark bands kept aqua text on aqua (".band a" won); restore navy text */
+.band a.btn{color:var(--navy)}
