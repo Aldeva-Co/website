@@ -1,3 +1,11 @@
+/* 12-02 tracking: keep the first ad/campaign source for the visit and send it with the lead */
+(function(){try{var q=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_content','fbclid'],o={};k.forEach(function(x){if(q.get(x))o[x]=q.get(x);});
+if(Object.keys(o).length&&!sessionStorage.getItem('aldeva_src')){o.landing=location.pathname;o.ref=document.referrer||'';sessionStorage.setItem('aldeva_src',JSON.stringify(o));}
+if(!sessionStorage.getItem('aldeva_src')&&document.referrer&&document.referrer.indexOf(location.host)<0){sessionStorage.setItem('aldeva_src',JSON.stringify({ref:document.referrer,landing:location.pathname}));}}catch(e){}})();
+window.aldevaSrc=function(){try{return JSON.parse(sessionStorage.getItem('aldeva_src')||'{}');}catch(e){return {};}};
+/* phone/email taps and video plays -> Meta pixel too */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="mailto:"]');if(a&&window.fbq)fbq('track','Contact');});
+document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='VIDEO'&&!e.target.__aldevaPlayed){e.target.__aldevaPlayed=1;if(window.fbq)fbq('trackCustom','VideoPlay');if(window.gtag)gtag('event','video_play');}},true);
 /* Aldeva Finance — small site behaviours (no libraries). */
 (function () {
   // owner opt-out toast (?me=1 / ?me=0, set in <head>)
@@ -114,7 +122,7 @@
       const payload = { _subject: 'New free books review request — ' + v('f-name'), _template: 'table', _captcha: 'false',
         name: v('f-name'), email: v('f-email'), phone: v('f-phone'), note: v('f-bug'),
         business_type: data.type || '', who_does_books: data.who || '', software: data.sw || '', hours_per_week: data.hours || '',
-        page: location.pathname };
+        page: location.pathname, source: JSON.stringify(window.aldevaSrc ? aldevaSrc() : {}) };
       fetch('https://formsubmit.co/ajax/michael.pour11@gmail.com', { method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, referrerPolicy: 'origin', body: JSON.stringify(payload) })
         .then(r => r.json()).then(r => { if (String(r.success) !== 'true') throw r; ok(); })
