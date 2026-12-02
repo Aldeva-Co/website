@@ -122,14 +122,14 @@ document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='VI
       const payload = { _subject: 'New free books review request — ' + v('f-name'), _template: 'table', _captcha: 'false',
         name: v('f-name'), email: v('f-email'), phone: v('f-phone'), note: v('f-bug'),
         business_type: data.type || '', who_does_books: data.who || '', software: data.sw || '', hours_per_week: data.hours || '',
-        page: location.pathname, source: JSON.stringify(window.aldevaSrc ? aldevaSrc() : {}) };
+        page: location.pathname, source: JSON.stringify(window.aldevaSrc ? aldevaSrc() : {}), lead_id: (window.__aldevaLeadId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8)) };
       fetch('https://formsubmit.co/ajax/michael.pour11@gmail.com', { method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, referrerPolicy: 'origin', body: JSON.stringify(payload) })
         .then(r => r.json()).then(r => { if (String(r.success) !== 'true') throw r; ok(); })
         .catch(() => { err.textContent = 'Sorry — that did not go through. Please try again or call (647) 521-9929.'; err.style.display = 'block'; });
       function ok() {
         if (window.gtag) { gtag('event', 'generate_lead'); if (window.ALDEVA_LEAD) gtag('event', 'conversion', { send_to: window.ALDEVA_LEAD }); }
-        if (window.fbq) fbq('track', 'Lead');
+        if (window.fbq) fbq('track', 'Lead', {}, window.__aldevaLeadId ? { eventID: window.__aldevaLeadId } : {});
         form.querySelector('.form-body').style.display = 'none';
         form.querySelector('.form-done').style.display = 'block';
         form.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -190,7 +190,7 @@ document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='VI
         .catch(() => { err.textContent = 'Sorry — that did not go through. Please try again or call (647) 521-9929.'; err.style.display = 'block'; });
       function done() {
         if (window.gtag) { gtag('event', 'generate_lead', { method: 'health_check' }); if (window.ALDEVA_LEAD) gtag('event', 'conversion', { send_to: window.ALDEVA_LEAD }); }
-        if (window.fbq) fbq('track', 'Lead');
+        if (window.fbq) fbq('track', 'Lead', {}, window.__aldevaLeadId ? { eventID: window.__aldevaLeadId } : {});
         hc.querySelector('[data-hfix]').innerHTML = '<li><b>Your score: ' + score + '/100.</b></li>' + weak.map(k => '<li>' + FIX[k] + '</li>').join('');
         step('done'); hc.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
