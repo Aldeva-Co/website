@@ -9,7 +9,7 @@
   if (mb && nav) mb.addEventListener('click', () => nav.classList.toggle('open'));
 
   // sticky CTA after the hero leaves the screen
-  const sticky = document.querySelector('.sticky-cta'), hero = document.querySelector('.hero, .page-hero');
+  const sticky = document.querySelector('.sticky-cta'), hero = document.querySelector('.hero, .page-hero, .cx-hero');
   if (sticky && hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => sticky.classList.toggle('show', !e.isIntersecting)).observe(hero);
   }
