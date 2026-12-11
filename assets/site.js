@@ -6,6 +6,8 @@ window.aldevaSrc=function(){try{return JSON.parse(sessionStorage.getItem('aldeva
 /* phone/email taps and video plays -> Meta pixel too */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="mailto:"]');if(a&&window.fbq)fbq('track','Contact');});
 document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='VIDEO'&&!e.target.__aldevaPlayed){e.target.__aldevaPlayed=1;if(window.fbq)fbq('trackCustom','VideoPlay');if(window.gtag)gtag('event','video_play');}},true);
+/* 12-11 watch depth for retargeting (8-pager: retarget people who watched most of the video) */
+document.addEventListener('timeupdate',function(e){var v=e.target;if(!v||v.tagName!=='VIDEO'||!v.duration||!isFinite(v.duration))return;var pct=v.currentTime/v.duration*100;v.__aldevaDepth=v.__aldevaDepth||{};[25,50,75,95].forEach(function(m){if(pct>=m&&!v.__aldevaDepth[m]){v.__aldevaDepth[m]=1;var vid=(v.currentSrc||'').split('/').pop().split('?')[0];if(window.fbq)fbq('trackCustom','VideoWatch'+m,{percent:m,video:vid});if(window.gtag)gtag('event','video_progress',{video_percent:m,video_title:vid});}});},true);
 /* Aldeva Finance — small site behaviours (no libraries). */
 (function () {
   // owner opt-out toast (?me=1 / ?me=0, set in <head>)
