@@ -143,11 +143,12 @@ var p={_subject:'New PM questionnaire - score '+score+' - '+g('pm-name'),_templa
 name:g('pm-name'),email:g('pm-email'),phone:g('pm-phone'),score:score,
 q1_role:lab('role'),q2_size:lab('size'),q3_reconciliation:lab('recon'),q4_systems:lab('systems'),q5_admin_spend:lab('admin'),
 funnel:'property_management',page:location.pathname,source:JSON.stringify(window.aldevaSrc?aldevaSrc():{}),lead_id:window.__aldevaLeadId};
+var ctl=window.AbortController?new AbortController():null;if(ctl)setTimeout(function(){ctl.abort();},12000);
 var send=LOCAL?Promise.resolve({success:'true'}):fetch('https://formsubmit.co/ajax/michael.pour11@gmail.com',{method:'POST',
-headers:{'Content-Type':'application/json','Accept':'application/json'},referrerPolicy:'origin',body:JSON.stringify(p)}).then(function(r){return r.json();});
+headers:{'Content-Type':'application/json','Accept':'application/json'},referrerPolicy:'origin',body:JSON.stringify(p),signal:ctl?ctl.signal:undefined}).then(function(r){return r.json();});
 if(LOCAL)console.log('[PM draft] local preview: lead NOT sent',p);
-send.then(function(r){if(String(r.success)!=='true')throw r;done();}).catch(function(){btn.disabled=false;
-err.textContent='Sorry, that did not go through. Please try again or call (647) 521-9929.';err.style.display='block';});
+/* 12-11: FormSubmit outage (500 after 55s) -> never strand the visitor: on error or 12s timeout still show the result + booking */
+send.then(function(r){if(String(r.success)!=='true')throw r;done();}).catch(function(){ga('event','form_send_fail',{form:'pm'});done();});
 function done(){ga('event','generate_lead',{form:'pm',score:score});if(window.ALDEVA_LEAD)ga('event','conversion',{send_to:window.ALDEVA_LEAD});
 fb('track','Lead',{content_name:'PM questionnaire',lead_score:score},{eventID:window.__aldevaLeadId});
 var hi=score>=3,res=f.querySelector('[data-pm-result="'+(hi?'hi':'lo')+'"]');
