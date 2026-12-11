@@ -125,7 +125,7 @@ document.addEventListener('timeupdate',function(e){var v=e.target;if(!v||v.tagNa
         name: v('f-name'), email: v('f-email'), phone: v('f-phone'), note: v('f-bug'),
         business_type: data.type || '', who_does_books: data.who || '', software: data.sw || '', hours_per_week: data.hours || '',
         page: location.pathname, source: JSON.stringify(window.aldevaSrc ? aldevaSrc() : {}), lead_id: (window.__aldevaLeadId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8)) };
-      fetch('https://formsubmit.co/ajax/michael.pour11@gmail.com', { method: 'POST',
+      fetch('https://formsubmit.co/ajax/michael@aldevafinance.com', { method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, referrerPolicy: 'origin', body: JSON.stringify(payload) })
         .then(r => r.json()).then(r => { if (String(r.success) !== 'true') throw r; ok(); })
         .catch(() => { err.textContent = 'Sorry — that did not go through. Please try again or call (647) 521-9929.'; err.style.display = 'block'; });
@@ -186,7 +186,7 @@ document.addEventListener('timeupdate',function(e){var v=e.target;if(!v||v.tagNa
       const answers = {}; hc.querySelectorAll('.chips').forEach(g => { const o = g.querySelector('.on'); answers[g.previousElementSibling.textContent] = o ? o.textContent : ''; });
       const payload = Object.assign({ _subject: 'New Books Health Check — ' + v('h-name') + ' (score ' + score + ')', _template: 'table', _captcha: 'false',
         name: v('h-name'), email: v('h-email'), phone: v('h-phone'), score: score, page: location.pathname }, answers);
-      fetch('https://formsubmit.co/ajax/michael.pour11@gmail.com', { method: 'POST',
+      fetch('https://formsubmit.co/ajax/michael@aldevafinance.com', { method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, referrerPolicy: 'origin', body: JSON.stringify(payload) })
         .then(r => r.json()).then(r => { if (String(r.success) !== 'true') throw r; done(); })
         .catch(() => { err.textContent = 'Sorry — that did not go through. Please try again or call (647) 521-9929.'; err.style.display = 'block'; });
