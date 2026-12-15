@@ -2,7 +2,7 @@
 (function(){try{var q=new URLSearchParams(location.search),k=['utm_source','utm_medium','utm_campaign','utm_content','fbclid'],o={};k.forEach(function(x){if(q.get(x))o[x]=q.get(x);});
 if(Object.keys(o).length&&!sessionStorage.getItem('aldeva_src')){o.landing=location.pathname;o.ref=document.referrer||'';sessionStorage.setItem('aldeva_src',JSON.stringify(o));}
 if(!sessionStorage.getItem('aldeva_src')&&document.referrer&&document.referrer.indexOf(location.host)<0){sessionStorage.setItem('aldeva_src',JSON.stringify({ref:document.referrer,landing:location.pathname}));}}catch(e){}})();
-window.aldevaSrc=function(){try{return JSON.parse(sessionStorage.getItem('aldeva_src')||'{}');}catch(e){return {};}};
+window.aldevaSrc=window.aldevaSrc||function(){try{return JSON.parse(sessionStorage.getItem('aldeva_src')||'{}');}catch(e){return {};}};
 /* phone/email taps and video plays -> Meta pixel too */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href^="mailto:"]');if(a&&window.fbq)fbq('track','Contact');});
 document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='VIDEO'&&!e.target.__aldevaPlayed){e.target.__aldevaPlayed=1;if(window.fbq)fbq('trackCustom','VideoPlay');if(window.gtag)gtag('event','video_play');}},true);
