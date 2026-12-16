@@ -586,3 +586,11 @@ footer .brand-mark{height:36px!important;margin:0!important}
 @media (max-width:560px){.tiles.four{grid-template-columns:1fr}}
 /* 12-02: buttons inside dark bands kept aqua text on aqua (".band a" won); restore navy text */
 .band a.btn{color:var(--navy)}
+/* 12-15 Who we help dropdown */
+.dd{position:relative}
+.dd-btn{background:none;border:0;padding:0;font:inherit;font-weight:500;font-size:.96rem;color:var(--ink);cursor:pointer}
+.dd-menu{display:none;position:absolute;top:100%;left:-16px;min-width:260px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;z-index:50}
+.dd-menu a{display:block;padding:10px 12px;border-radius:8px;font-size:.95rem}
+.dd-menu a:hover{background:#f1f6f5;color:var(--teal)}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{display:block}
+@media (max-width:1080px){.dd-btn{padding:12px 4px;font-size:1.05rem;text-align:left;width:100%}.dd-menu{display:block;position:static;border:0;box-shadow:none;padding:0 0 0 14px;min-width:0}.dd-menu a{padding:8px 4px;font-size:1rem}}
