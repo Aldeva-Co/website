@@ -108,10 +108,10 @@ var BOOK="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3a0Q
 function fb(){if(window.fbq)fbq.apply(null,arguments);}
 function ga(){if(window.gtag)gtag.apply(null,arguments);}
 /* VSL: big play button over the poster; ViewContent once at 75% watched */
-var fr=document.querySelector('[data-pm-frame]'),v=fr&&fr.querySelector('video'),vc=false;
+var fr=document.querySelector('[data-pm-frame]'),v=fr&&fr.querySelector('video'),vc=false,vs=false,vm={};
 if(v){fr.querySelector('.pm-play').addEventListener('click',function(){v.play().catch(function(){});});
-v.addEventListener('play',function(){fr.classList.add('playing');v.controls=true;});
-v.addEventListener('timeupdate',function(){if(!vc&&v.duration&&v.currentTime/v.duration>=0.75){vc=true;fb('track','ViewContent',{content_name:'PM VSL v12',content_category:'vsl_75'});ga('event','video_75',{video:'pm_vsl_v12'});}});}
+v.addEventListener('play',function(){fr.classList.add('playing');v.controls=true;if(!vs){vs=true;fb('trackCustom','VSLPlay',{video:'pm_vsl_v12'});ga('event','video_start',{video:'pm_vsl_v12'});}});
+v.addEventListener('timeupdate',function(){if(!vc&&v.duration&&v.currentTime/v.duration>=0.75){vc=true;fb('track','ViewContent',{content_name:'PM VSL v12',content_category:'vsl_75'});ga('event','video_75',{video:'pm_vsl_v12'});}if(v.duration){var r=v.currentTime/v.duration;[25,50].forEach(function(m){if(!vm[m]&&r>=m/100){vm[m]=true;fb('trackCustom','VSL'+m,{video:'pm_vsl_v12'});ga('event','video_'+m,{video:'pm_vsl_v12'});}});}});v.addEventListener('ended',function(){if(!vm[100]){vm[100]=true;fb('trackCustom','VSL100',{video:'pm_vsl_v12'});ga('event','video_100',{video:'pm_vsl_v12'});}});}
 /* sticky CTA hides while the questionnaire is on screen */
 var st=document.querySelector('.sticky-cta'),qs=document.getElementById('qualify');
 if(st&&qs&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){st.style.visibility=e.isIntersecting?'hidden':'';});}).observe(qs);}
